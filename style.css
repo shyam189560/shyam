@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+body {
+background-image: url('https://img.freepik.com/free-vector/gradient-connection-background_52683-116652.jpg');
+background-size: cover;
+  overflow: hidden;
+  color: #0f0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -10;
+}
+
+/* Glitch Text */
+.glitch {
+  color: #0f0;
+  font-size: 2rem;
+  position: relative;
+  text-align: center;
+  margin-bottom: 30px;
+  text-shadow: 0 0 20px #00ff00, 0 0 30px #ff00ff, 0 0 40px #ff0000;
+  animation: glitch 3s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 0 red, -2px 0 blue; }
+  20% { text-shadow: -2px -2px red, 2px 2px blue; }
+  40% { text-shadow: 2px -2px red, -2px 2px blue; }
+  60% { text-shadow: -2px 2px red, 2px -2px blue; }
+  80% { text-shadow: 2px 2px red, -2px -2px blue; }
+  100% { text-shadow: 2px 0 red, -2px 0 blue; }
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+.card {
+  width: 350px;
+  height: 430px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.form-container {
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid rgb(10, 39, 144);
+  border-radius: 15px;
+  padding: 30px;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  box-shadow: 0 0 20px rgb(22, 14, 138);
+  animation: fadeIn 2s ease;
+}
+
+.front {
+  z-index: 2;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input {
+  margin: 10px 0;
+  padding: 12px;
+  background: black;
+  color: rgb(60, 0, 255);
+  border: 2px solid rgb(23, 33, 142);
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  box-shadow: 0 0 10px rgb(74, 72, 192);
+  border-color: #11148e;
+}
+input:hover{
+    background: linear-gradient(45deg);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px 
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px;
+  background: linear-gradient(45deg,rgb(36, 11, 85), rgb(157, 200, 47));
+  border: none;
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 0 10px rgb(24, 189, 218), 0 0 15px #332196;
+}
+
+button:hover {
+  background: linear-gradient(45deg, rgb(179, 179, 219));
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #32ace0;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #ff00ff;
+}
+
+.switch span {
+  color: #ff0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
